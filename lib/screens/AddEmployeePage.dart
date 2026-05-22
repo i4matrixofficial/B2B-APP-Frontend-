@@ -10,15 +10,15 @@ class AddEmployeePage extends StatefulWidget {
 }
 
 class _AddEmployeePageState extends State<AddEmployeePage> {
-  // Controllers to track text input
+ 
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _idController = TextEditingController();
 
-  // Variables to store selected dropdown values
+  
   String? _selectedDepartment;
   String? _selectedRoute;
 
-  // Boolean to check if the form is fully filled
+  
   bool get _isFormValid {
     return _nameController.text.isNotEmpty &&
         _idController.text.isNotEmpty &&
@@ -41,7 +41,7 @@ class _AddEmployeePageState extends State<AddEmployeePage> {
                 children: [
                   const SizedBox(height: 10),
                   
-                  // Header Section
+                 
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 20, 0, 0),
                     child: Row(
@@ -67,7 +67,7 @@ class _AddEmployeePageState extends State<AddEmployeePage> {
 
                   const SizedBox(height: 40),
 
-                  // Form Fields
+             
                   _buildInputField('Name', 'Alex De Silva', _nameController),
                   const SizedBox(height: 25),
                   _buildInputField('Employee ID', '45256', _idController),
@@ -90,12 +90,12 @@ class _AddEmployeePageState extends State<AddEmployeePage> {
 
                   const SizedBox(height: 60),
 
-                  // Dynamic Submit Button
+                  
                   SizedBox(
                     width: double.infinity,
                     height: 55,
                     child: ElevatedButton(
-                      onPressed: _isFormValid ? () { /* Submit Logic */ } : null,
+                      onPressed: _isFormValid ? () { } : null,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         disabledBackgroundColor: AppColors.primaryLight,
@@ -128,7 +128,7 @@ class _AddEmployeePageState extends State<AddEmployeePage> {
           decoration: _fieldDecoration(),
           child: TextField(
             controller: controller,
-            onChanged: (_) => setState(() {}), // Refresh to check form validity
+            onChanged: (_) => setState(() {}), 
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: const TextStyle(color: Colors.black38),
@@ -154,7 +154,7 @@ class _AddEmployeePageState extends State<AddEmployeePage> {
             child: DropdownButton<String>(
               isExpanded: true,
               hint: Text(hint, style: const TextStyle(color: Colors.black38)),
-              value: currentVal, // This ensures the selected value stays visible
+              value: currentVal,
               items: options.map((String value) {
                 return DropdownMenuItem<String>(value: value, child: Text(value));
               }).toList(),

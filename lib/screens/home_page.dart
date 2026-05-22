@@ -73,7 +73,7 @@ class HomePage extends StatelessWidget {
 
                   const SizedBox(height: 50),
 
-                  // Red Status Card
+             
                   Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(24),
@@ -82,8 +82,8 @@ class HomePage extends StatelessWidget {
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        Color(0xFFFF4E4E), // Start color: #FF4E4E
-                        Color(0xFFFB8583), // End color: #FB8583
+                        Color(0xFFFF4E4E), 
+                        Color(0xFFFB8583), 
       ],
     ),
     borderRadius: BorderRadius.circular(20),
@@ -131,7 +131,7 @@ class HomePage extends StatelessWidget {
 
                   const SizedBox(height: 24),
 
-                  // Stats Grid
+                 
                   Row(
                     children: [
                       Expanded(child: _buildStatCard('EMPLOYEES', '50', Icons.people_alt_rounded)),
@@ -209,7 +209,7 @@ class HomePage extends StatelessWidget {
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        // Row for Title and Icon Box
+        
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -222,7 +222,7 @@ class HomePage extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            // Icon inside a box
+          
             Container(
               width: 24,
               height: 24,
@@ -239,7 +239,7 @@ class HomePage extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
-        // Value below
+        
         Text(
           value,
           style: const TextStyle(

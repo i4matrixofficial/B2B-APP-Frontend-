@@ -11,24 +11,24 @@ class ManageDriversPage extends StatelessWidget {
       backgroundColor: Colors.white,
       body: Stack(
         children: [
-          // 1. TOP BRANDING CIRCLES
+         
           const TopLeftCircles(isLogo: true),
 
           SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // 2. HEADER: Title and Add Button
+          
                 _buildHeader(context),
 
                 const SizedBox(height: 30),
 
-                // 3. SEARCH BAR
+           
                 _buildSearchBar(),
 
                 const SizedBox(height: 20),
 
-                // 4. STATUS SUMMARY
+               
                 const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 25),
                   child: Text(
@@ -43,7 +43,7 @@ class ManageDriversPage extends StatelessWidget {
 
                 const SizedBox(height: 10),
 
-                // 5. DRIVER LIST
+             
                 Expanded(
                   child: ListView(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -148,7 +148,7 @@ class ManageDriversPage extends StatelessWidget {
         child: const TextField(
           decoration: InputDecoration(
             hintText: 'Search Driver',
-            prefixIcon: SizedBox.shrink(), // Keeps text on the left
+            prefixIcon: SizedBox.shrink(),
             suffixIcon: Icon(Icons.person_search_outlined, color: Colors.black26),
             border: InputBorder.none,
             contentPadding: EdgeInsets.symmetric(horizontal: 25, vertical: 15),

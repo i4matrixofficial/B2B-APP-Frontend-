@@ -12,21 +12,21 @@ class ManageEmployeesPage extends StatelessWidget {
       backgroundColor: AppColors.background,
       body: Stack(
         children: [
-          // 1. Precise Corner Decoration
+         
           const TopLeftCircles(isLogo: true),
 
           SafeArea(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Header Section
+               
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      // TOPIC: Manage Employees
+                     
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: const [
@@ -53,10 +53,10 @@ class ManageEmployeesPage extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(width: 12),
-                      // PLUS ICON
+                    
                       GestureDetector(
                         onTap: () {
-                          // Add your action here
+                          
                            Navigator.push(context, MaterialPageRoute(builder: (context) => AddEmployeePage()));
                         },
                         child: Container(
@@ -85,7 +85,7 @@ class ManageEmployeesPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 30),
 
-                // Search Bar
+              
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Container(
@@ -113,7 +113,7 @@ class ManageEmployeesPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 25),
 
-                // Employee List
+               
                 Expanded(
                   child: ListView(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -151,7 +151,7 @@ class ManageEmployeesPage extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // Red Circular Profile Icon
+         
           Container(
             padding: const EdgeInsets.all(10),
             decoration: const BoxDecoration(
@@ -161,7 +161,7 @@ class ManageEmployeesPage extends StatelessWidget {
             child: const Icon(Icons.person, color: Colors.white),
           ),
           const SizedBox(width: 15),
-          // Info
+        
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -191,7 +191,7 @@ class ManageEmployeesPage extends StatelessWidget {
               ],
             ),
           ),
-          // Delete Icon
+         
           const Icon(Icons.delete_outline, color: Colors.black),
         ],
       ),

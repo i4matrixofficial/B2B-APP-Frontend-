@@ -11,7 +11,7 @@ class ManageRoutesPage extends StatelessWidget {
       backgroundColor: Colors.white,
       body: Stack(
         children: [
-          // Branding background circles
+          
           const TopLeftCircles(isLogo: true),
           
           SafeArea(

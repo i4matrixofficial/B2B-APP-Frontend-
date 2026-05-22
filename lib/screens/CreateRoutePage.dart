@@ -19,6 +19,11 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
   String _selectedRouteCode = 'Route A - Morning';
   bool _isFormValid = false;
 
+  
+  int _selectedHour = 5;
+  int _selectedMinute = 10;
+  bool _isAm = false;
+
   @override
   void initState() {
     super.initState();
@@ -39,21 +44,23 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
     }
   }
 
-  // FIX: Updated dates to prevent the AssertionError
+ 
   Future<void> _selectDate(BuildContext context) async {
-    final DateTime now = DateTime.now();
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: now, // Set to current date to avoid error
-      firstDate: now,    // Cannot pick a date in the past
+      initialDate: DateTime(2026, 4, 19),
+      firstDate: DateTime(2020),
       lastDate: DateTime(2101),
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: ColorScheme.light(
-              primary: AppColors.primary,
+              primary: AppColors.primary, 
               onPrimary: Colors.white,
               onSurface: Colors.black,
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(foregroundColor: AppColors.primary),
             ),
           ),
           child: child!,
@@ -62,21 +69,117 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
     );
     if (picked != null) {
       setState(() {
-        _dateController.text = DateFormat('EEEE MMM dd, yyyy').format(picked);
+        _dateController.text = DateFormat('EEEE  MMM dd, yyyy').format(picked);
       });
     }
   }
 
-  Future<void> _selectTime(BuildContext context) async {
-    final TimeOfDay? picked = await showTimePicker(
+
+  void _showCustomTimePicker(BuildContext context) {
+    showDialog(
       context: context,
-      initialTime: TimeOfDay.now(),
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return Dialog(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                width: 300,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text("Please Schedule a time",
+                        style: TextStyle(fontSize: 14, color: Colors.black)),
+                    const SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        _buildTimeColumn(
+                          value: _selectedHour,
+                          onUp: () => setDialogState(() => _selectedHour = _selectedHour < 12 ? _selectedHour + 1 : 1),
+                          onDown: () => setDialogState(() => _selectedHour = _selectedHour > 1 ? _selectedHour - 1 : 12),
+                        ),
+                        const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 10),
+                          child: Text(":", style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold)),
+                        ),
+                        _buildTimeColumn(
+                          value: _selectedMinute,
+                          onUp: () => setDialogState(() => _selectedMinute = (_selectedMinute + 1) % 60),
+                          onDown: () => setDialogState(() => _selectedMinute = _selectedMinute > 0 ? _selectedMinute - 1 : 59),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+               
+                    Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(color: Colors.black12),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _buildAmPmBtn("AM", _isAm, () => setDialogState(() => _isAm = true)),
+                          _buildAmPmBtn("PM", !_isAm, () => setDialogState(() => _isAm = false)),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 25),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            final minStr = _selectedMinute.toString().padLeft(2, '0');
+                            final period = _isAm ? "AM" : "PM";
+                            _timeController.text = "${_selectedHour.toString().padLeft(2, '0')}:$minStr $period";
+                          });
+                          Navigator.pop(context);
+                        },
+                        child: const Text("Done", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
     );
-    if (picked != null) {
-      setState(() {
-        _timeController.text = picked.format(context);
-      });
-    }
+  }
+
+  Widget _buildTimeColumn({required int value, required VoidCallback onUp, required VoidCallback onDown}) {
+    return Column(
+      children: [
+        IconButton(onPressed: onUp, icon: const Icon(Icons.keyboard_arrow_up, size: 30)),
+        Text(value.toString().padLeft(2, '0'), style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w500)),
+        IconButton(onPressed: onDown, icon: const Icon(Icons.keyboard_arrow_down, size: 30)),
+      ],
+    );
+  }
+
+  Widget _buildAmPmBtn(String label, bool isSelected, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? Colors.transparent : AppColors.primary,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(label, style: TextStyle(
+          color: isSelected ? Colors.black : Colors.white,
+          fontWeight: FontWeight.bold,
+        )),
+      ),
+    );
   }
 
   @override
@@ -109,7 +212,7 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
                   ),
                   const SizedBox(height: 25),
                   GestureDetector(
-                    onTap: () => _selectTime(context),
+                    onTap: () => _showCustomTimePicker(context),
                     child: AbsorbPointer(
                       child: _buildInputField('Time', 'Schedule A Time', _timeController),
                     ),
@@ -119,11 +222,11 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
                     width: double.infinity,
                     height: 55,
                     child: ElevatedButton(
-                      onPressed: _isFormValid ? () => print("Success") : null,
+                      onPressed: _isFormValid ? () {} : null,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         disabledBackgroundColor: AppColors.primaryLight,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                         elevation: 0,
                       ),
                       child: const Text(
@@ -146,35 +249,32 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
     return Padding(
       padding: const EdgeInsets.only(top: 20),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.end, 
+        mainAxisAlignment: MainAxisAlignment.end,
         children: [
           GestureDetector(
             onTap: () => Navigator.pop(context),
-            child: const Icon(Icons.arrow_circle_left_outlined, size: 30, color: Colors.black),
+            child: const Icon(Icons.arrow_circle_left_outlined, size: 32, color: Colors.black),
           ),
           const SizedBox(width: 10),
-          const Text(
-            'Create route',
-            style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: Colors.black),
-          ),
+          const Text('Create route',
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: Colors.black)),
         ],
       ),
     );
   }
 
-  // UPDATED: Text colors changed to black
   Widget _buildInputField(String label, String hint, TextEditingController controller) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.black87)),
+        Text(label, style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.black45, fontSize: 14)),
         const SizedBox(height: 8),
         Container(
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(15),
             boxShadow: [
-              BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 15, offset: const Offset(0, 8)),
+              BoxShadow(color: Colors.black.withOpacity(0.15), blurRadius: 10, offset: const Offset(0, 5)),
             ],
           ),
           child: TextField(
@@ -182,9 +282,9 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
             style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w500),
             decoration: InputDecoration(
               hintText: hint,
-              hintStyle: const TextStyle(color: Colors.black26, fontSize: 14),
+              hintStyle: const TextStyle(color: Colors.black12, fontSize: 14),
               border: InputBorder.none,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
             ),
           ),
         ),
@@ -196,7 +296,7 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.black87)),
+        Text(label, style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.black45, fontSize: 14)),
         const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -204,14 +304,14 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
             color: Colors.white,
             borderRadius: BorderRadius.circular(15),
             boxShadow: [
-              BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 15, offset: const Offset(0, 8)),
+              BoxShadow(color: Colors.black.withOpacity(0.15), blurRadius: 10, offset: const Offset(0, 5)),
             ],
           ),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: _selectedRouteCode,
               isExpanded: true,
-              icon: const Icon(Icons.keyboard_arrow_down, color: Colors.black),
+              icon: const Icon(Icons.keyboard_arrow_down, color: Colors.black45),
               onChanged: (val) => setState(() => _selectedRouteCode = val!),
               items: ['Route A - Morning', 'Route A - Evening', 'Route B - Morning']
                   .map((e) => DropdownMenuItem(value: e, child: Text(e, style: const TextStyle(color: Colors.black)))).toList(),
@@ -220,14 +320,5 @@ class _CreateRoutePageState extends State<CreateRoutePage> {
         ),
       ],
     );
-  }
-
-  @override
-  void dispose() {
-    _routeNameController.dispose();
-    _stopsController.dispose();
-    _dateController.dispose();
-    _timeController.dispose();
-    super.dispose();
   }
 }

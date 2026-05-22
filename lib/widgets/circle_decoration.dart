@@ -1,5 +1,3 @@
-// ============ REUSABLE CIRCLE WIDGET ============
-// Create a new file: widgets/circle_decoration.dart
 
 import 'package:flutter/material.dart';
 
@@ -23,8 +21,7 @@ class CircleDecoration extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Convert opacity to hex value
-    int opacityHex = (opacity * 255).toInt();
+    
     
     return Positioned(
       top: top,

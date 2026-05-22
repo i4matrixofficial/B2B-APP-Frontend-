@@ -10,13 +10,13 @@ class AddDriversPage extends StatefulWidget {
 }
 
 class _AddDriversPageState extends State<AddDriversPage> {
-  // Controllers for text inputs
+
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _licenseController = TextEditingController();
   final TextEditingController _vehicleController = TextEditingController();
 
-  // Logic to determine if the form is fully filled
+  
   bool get _isFormValid {
     return _nameController.text.isNotEmpty &&
         _phoneController.text.isNotEmpty &&
@@ -30,7 +30,7 @@ class _AddDriversPageState extends State<AddDriversPage> {
       backgroundColor: Colors.white,
       body: Stack(
         children: [
-          // Branding circles
+        
           const TopLeftCircles(isLogo: true),
 
           SafeArea(
@@ -41,7 +41,7 @@ class _AddDriversPageState extends State<AddDriversPage> {
                 children: [
                   const SizedBox(height: 10),
                   
-                  // Header: Back Arrow and Title aligned right
+                  
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 20, 0, 0),
                     child: Row(
@@ -71,7 +71,7 @@ class _AddDriversPageState extends State<AddDriversPage> {
 
                   const SizedBox(height: 40),
 
-                  // Form Fields based on image
+                 
                   _buildInputField('Full Name', 'Alex De Silva', _nameController),
                   const SizedBox(height: 25),
                   _buildInputField('Phone', '078 6754323', _phoneController),
@@ -82,13 +82,13 @@ class _AddDriversPageState extends State<AddDriversPage> {
 
                   const SizedBox(height: 60),
 
-                  // Dynamic Submit Button
+                  
                   SizedBox(
                     width: double.infinity,
                     height: 55,
                     child: ElevatedButton(
                       onPressed: _isFormValid ? () {
-                        // Submission logic
+                       
                       } : null,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
@@ -118,7 +118,7 @@ class _AddDriversPageState extends State<AddDriversPage> {
     );
   }
 
-  // Helper for input fields
+  
   Widget _buildInputField(String label, String hint, TextEditingController controller) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

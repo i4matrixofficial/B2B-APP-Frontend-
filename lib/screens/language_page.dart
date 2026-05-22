@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 
-import 'login_page.dart'; // Import your login page to link it
+import 'login_page.dart'; 
 
 class LanguageSelectionPage extends StatelessWidget {
   const LanguageSelectionPage({super.key});
@@ -14,15 +14,13 @@ class LanguageSelectionPage extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(height: 200),
-            // Logo and Branding
+         
             Image.asset(
               'assets/logo.png', 
               height: 200,
             ),
-            const SizedBox(height: 10),
-           // Pushes the card to the bottom area
-
-            // The Language Card
+            const SizedBox(height: 20),
+            
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 25.0, vertical: 40.0),
               child: Container(
@@ -31,7 +29,7 @@ class LanguageSelectionPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(28),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.08),
+                      color: Colors.black.withOpacity(0.15),
                       blurRadius: 25,
                       spreadRadius: 1,
                       offset: const Offset(0, 8),
@@ -62,7 +60,7 @@ class LanguageSelectionPage extends StatelessWidget {
                     
                     _buildLanguageItem(context, 'தமிழ்'),
                     
-                    const SizedBox(height: 10), // Small padding at the bottom
+                    const SizedBox(height: 10),
                   ],
                 ),
               ),

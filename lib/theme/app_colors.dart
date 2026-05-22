@@ -7,7 +7,7 @@ class AppColors {
   static const Color textMain = Colors.black;
   static const Color divider = Color(0xFFEEEEEE);
   static const Color cardShadow = Colors.black12;
-  static const Color primaryExtraLight = Color(0xFFFFDADA); // Top circle decoration
+  static const Color primaryExtraLight = Color(0xFFFFDADA); 
   static const Color textSub = Colors.black54;
   static const Color primaryTransparent = Color(0x8FFF4E4E);
 }
